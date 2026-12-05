@@ -1,27 +1,56 @@
 <p align="center">
-  <img src="assets/apus.png" width="96" alt="apus">
+  <img src="assets/collocalia.png" width="96" alt="Collocalia">
 </p>
 
-<h1 align="center">apus</h1>
+<h1 align="center">Collocalia</h1>
 
-<p align="center">Tu carpeta a GitHub, en un paso.<br>Elegís una carpeta, pegás la URL del repo, y se sube todo.</p>
+<p align="center">Tus proyectos, a mano y al día.<br>Cada uno como una portada: lo abrís, lo ordenás y lo subís a GitHub en un paso.</p>
 
 ---
 
-*Apus* es el género del vencejo, el ave de vuelo nivelado más rápida que existe. La herramienta hace lo mismo con tus cambios: `git init` si hace falta, `add`, `commit` y `push`, en un paso, para volver a trabajar.
+*Collocalia* es el género de las salanganas, unos vencejos chicos que anidan en colonia. El nombre viene del latín *collocare*, "acomodar en su lugar", que es lo que hace la app con tus proyectos: los junta en una biblioteca, les pone su portada y te dice cuál tiene algo para subir.
 
-Corre en Windows, Linux y macOS. Es un solo binario, sin dependencias más allá de `git`.
+Corre en Windows, Linux y macOS. Es un solo binario, sin dependencias más allá de `git`, y trae cuatro piezas de la misma familia:
 
-**Collocalia** es la ventana de apus: tus proyectos como portadas, para abrirlos, ordenarlos y subirlos. Se llama como el género de las salanganas que anidan en colonia, del latín *collocare*, "acomodar en su lugar". El comando de la terminal sigue siendo `apus`.
+| Pieza | Qué es |
+| --- | --- |
+| <img src="assets/collocalia.png" width="20" alt=""> **[Collocalia](#collocalia)** | La ventana: la biblioteca de tus proyectos y la página para subirlos. |
+| <img src="assets/apus.png" width="20" alt=""> **[apus](#apus-en-la-terminal)** | El comando: `add`, `commit` y `push` en un paso, desde cualquier terminal. |
+| **[apus-guard](#apus-guard)** | Revisa lo que vas a subir y frena los secretos antes de que lleguen a GitHub. |
+| <img src="assets/aerodramus.png" width="20" alt=""> **[Aerodramus](#aerodramus)** | La ventana para revisar lo que encontró apus-guard. |
 
-La extensión de VS Code, [**Apus affinis**](https://github.com/miguelacaceresrios/apus-affinis), vive en su propio repo. Usa el apus que tengas instalado: le pide `apus --json` para subir sola cuando dejás de tocar el repo y, desde la 2.4, `apus library add` para que los repos que abrís aparezcan en la biblioteca. Cada uno tiene sus versiones; lo que los une es ese contrato.
+La extensión de VS Code, [**Apus affinis**](https://github.com/miguelacaceresrios/apus-affinis), vive en su propio repo. Usa el apus que tengas instalado: le pide `apus --json` para subir sola cuando dejás de tocar el repo y `apus library add` para que los repos que abrís aparezcan en Collocalia. Cada uno tiene sus versiones; lo que los une es ese contrato.
 
-## Collocalia, la ventana
+## Collocalia
 
-Collocalia abre en la [biblioteca](#la-biblioteca). Esta otra página, la de **Subir**, aparece cuando hace falta algo que solo se hace acá: conectar a GitHub un proyecto sin remoto, juntar los cambios que GitHub tiene y tu carpeta no, o ver qué encontró apus-guard. Después de una subida limpia vuelve sola a la biblioteca; **← Biblioteca** o `Esc` también vuelven.
+Collocalia abre en la [biblioteca](#la-biblioteca). La página de [**Subir**](#subir) aparece cuando hace falta algo que solo se hace ahí.
+
+En Windows la ventana es nativa ([Wails](https://wails.io) sobre WebView2, que viene con Windows 10 y 11): no depende del navegador, no abre terminal (ni la suya ni la de cada `git`) y, si ya está abierta, abrir Collocalia de nuevo la trae al frente. Los enlaces a GitHub se abren en tu navegador. Con `APUS_BROWSER=1` vuelve a abrirse en el navegador, como en Linux y macOS. Si algo falla antes de abrir, muestra el error en un cuadro de diálogo. Sigue el tema claro u oscuro del sistema.
+
+### La biblioteca
+
+Tus proyectos como portadas, para subir cualquiera sin volver a elegir la carpeta. Es lo primero que muestra Collocalia.
+
+- **Qué entra:** lo que agregás con **Agregar** (`A`), los repos que encuentra **Buscar repos** (`B`: elegís una carpeta, por defecto el Escritorio, y marcás cuáles), todo lo que subís (desde Collocalia, la terminal o la extensión) y, con la extensión de VS Code, los repos que abrís. Quitar un proyecto no toca su carpeta.
+- **La portada** sale del propio proyecto, sin bajar nada de internet: `.apus/cover.*`, `cover.*`, `icon.*`, `assets/icon.*`, `logo.*` y parecidos, el ícono de `project.godot`, o la primera imagen local del README. Si no tiene, va su color. Para elegir otra, soltá una imagen sobre la portada: Collocalia guarda una copia aparte y nunca escribe en el proyecto.
+- **El estado** se lee de git cada vez: al día, cambios sin subir, sin remoto, o bloqueado si apus-guard tiene un secreto crítico pendiente en el log.
+- **Subir** (`Enter`) es el mismo vuelo de la página de Subir, al remoto que ya tiene el proyecto. Si no tiene remoto, si GitHub tiene cambios que el proyecto no tiene, o si apus-guard encuentra un secreto, te lleva a la página de Subir con la carpeta puesta y te dice por qué. `C` lo abre en VS Code, `L` muestra lo que corrió git.
+- **Tres estilos**, en **Ajustes** (`,`): *Vitrina*, las portadas en fila, como cajas en un estante; *Escenario*, una al frente con su reflejo, y fondo fluido, sólido u oscuro; *Arcade*, una pantalla de selección con kanji y caja de diálogo. Lo que elegís queda guardado.
+- **Tus repos de GitHub** (`G`): cada repo de tu cuenta al lado de su carpeta. Lo que está solo en GitHub se clona con un clic; lo que está solo en tu máquina se conecta. Sin token, solo se ven los repos públicos.
+- **Carpeta de proyectos** (`~/Proyectos`, se cambia en Ajustes): ahí clona Collocalia, y ahí podés mudar los proyectos sueltos por el Escritorio con *Ajustes › Ordenar* o *Editar › Mudar*. La biblioteca y apus-guard siguen a la carpeta.
+- **Buscador rápido** (`Ctrl+K` o `/`): unas letras del nombre y `Enter` te lleva a ese proyecto.
+- El avatar es la imagen pública de tu perfil de GitHub: el usuario del token guardado, o si no hay, el dueño que más se repite en los remotos.
+
+Se guarda en `library.json`, al lado del log de apus-guard, con las portadas elegidas en `covers/`. `APUS_LIBRARY` cambia dónde.
+
+Desde la terminal: `apus library` la lista (`--json` para programas), `apus library add CARPETA…` agrega, `apus library remove CARPETA` quita y `apus library scan [CARPETA]` busca repos y agrega los nuevos.
+
+### Subir
+
+Aparece para conectar a GitHub un proyecto sin remoto, juntar los cambios que GitHub tiene y tu carpeta no, o ver qué encontró apus-guard. Después de una subida limpia vuelve sola a la biblioteca; **← Biblioteca** o `Esc` también vuelven.
 
 <p align="center">
-  <img src="docs/ventana.png" width="420" alt="Ventana de apus: carpeta, URL del repo y botón Subir">
+  <img src="docs/ventana.png" width="420" alt="Página de Subir: carpeta, URL del repo y botón Subir">
 </p>
 
 1. **Carpeta**: la escribís o tocás **Elegir…** para abrir el selector del sistema.
@@ -43,26 +72,6 @@ Tiene estos cuidados:
 - Recuerda la última carpeta.
 - Se cierra sola cuando cerrás la ventana.
 
-En Windows la ventana es nativa ([Wails](https://wails.io) sobre WebView2, que viene con Windows 10 y 11): no depende del navegador, no abre terminal (`apusw.exe`, ni la suya ni la de cada `git`) y, si ya está abierta, abrir apus de nuevo la trae al frente. Los enlaces a GitHub se abren en tu navegador. Con `APUS_BROWSER=1` vuelve a abrirse en el navegador, como en Linux y macOS. Si algo falla antes de abrir, muestra el error en un cuadro de diálogo. La ventana sigue el tema claro u oscuro del sistema.
-
-## La biblioteca
-
-Tus proyectos como portadas, para subir cualquiera sin volver a elegir la carpeta. Es lo primero que muestra la ventana.
-
-- **Qué entra:** lo que agregás con **Agregar** (`A`), los repos que encuentra **Buscar repos** (`B`: elegís una carpeta, por defecto el Escritorio, y marcás cuáles), todo lo que subís con apus (la ventana, la terminal o la extensión) y, con la extensión de VS Code, los repos que abrís. Quitar un proyecto no toca su carpeta.
-- **La portada** sale del propio proyecto, sin bajar nada de internet: `.apus/cover.*`, `cover.*`, `icon.*`, `assets/icon.*`, `logo.*` y parecidos, el ícono de `project.godot`, o la primera imagen local del README. Si no tiene, va su color. Para elegir otra, soltá una imagen sobre la portada: apus guarda una copia aparte y nunca escribe en el proyecto.
-- **El estado** se lee de git cada vez: al día, cambios sin subir, sin remoto, o bloqueado si apus-guard tiene un secreto crítico pendiente en el log.
-- **Subir** (`Enter`) es el mismo vuelo de la ventana, al remoto que ya tiene el proyecto. Si no tiene remoto, si GitHub tiene cambios que el proyecto no tiene, o si apus-guard encuentra un secreto, te lleva a la página de Subir con la carpeta puesta y te dice por qué. `C` lo abre en VS Code, `L` muestra lo que corrió git.
-- **Tres estilos**, en **Ajustes** (`,`): *Vitrina*, las portadas en fila, como cajas en un estante; *Escenario*, una al frente con su reflejo, y fondo fluido, sólido u oscuro; *Arcade*, una pantalla de selección con kanji y caja de diálogo. Lo que elegís queda guardado.
-- **Tus repos de GitHub** (`G`): cada repo de tu cuenta al lado de su carpeta. Lo que está solo en GitHub se clona con un clic; lo que está solo en tu máquina se conecta. Sin token, solo se ven los repos públicos.
-- **Carpeta de proyectos** (`~/Proyectos`, se cambia en Ajustes): ahí clona apus, y ahí podés mudar los proyectos sueltos por el Escritorio con *Ajustes › Ordenar* o *Editar › Mudar*. La biblioteca y apus-guard siguen a la carpeta.
-- **Buscador rápido** (`Ctrl+K` o `/`): unas letras del nombre y `Enter` te lleva a ese proyecto.
-- El avatar es la imagen pública de tu perfil de GitHub: el usuario del token guardado, o si no hay, el dueño que más se repite en los remotos.
-
-Se guarda en `library.json`, al lado del log de apus-guard, con las portadas elegidas en `covers/`. `APUS_LIBRARY` cambia dónde.
-
-Desde la terminal: `apus library` la lista (`--json` para programas), `apus library add CARPETA…` agrega, `apus library remove CARPETA` quita y `apus library scan [CARPETA]` busca repos y agrega los nuevos.
-
 ## apus-guard
 
 Revisa lo que "Subir" va a mandar: los archivos nuevos y los que cambiaron desde el último push, sin los que ignora `.gitignore`. Las reglas son fijas y apuntan a .NET y Azure:
@@ -83,19 +92,21 @@ Revisa lo que "Subir" va a mandar: los archivos nuevos y los que cambiaron desde
 
 Desde la terminal: `apus guard` revisa la carpeta actual, y `apus guard --json` devuelve los hallazgos en JSON.
 
-**Issues en GitHub.** En la biblioteca, **Ajustes › Cuenta de GitHub**, guardá un token con permiso de *Issues* (lectura y escritura). Cuando apus-guard frena una subida a un repo de GitHub, abre un issue por cada hallazgo crítico: archivo, línea, severidad, la línea tapada y qué hacer. Antes de abrirlo se fija si ya hay uno abierto para ese archivo, línea y regla, así no se repite. El token va al llavero del sistema (el Administrador de credenciales en Windows, el Llavero en macOS, Secret Service en Linux): nunca a un archivo, y nunca aparece en la ventana ni en un log.
+**Issues en GitHub.** En Collocalia, **Ajustes › Cuenta de GitHub**, guardá un token con permiso de *Issues* (lectura y escritura). Cuando apus-guard frena una subida a un repo de GitHub, abre un issue por cada hallazgo crítico: archivo, línea, severidad, la línea tapada y qué hacer. Antes de abrirlo se fija si ya hay uno abierto para ese archivo, línea y regla, así no se repite. El token va al llavero del sistema (el Administrador de credenciales en Windows, el Llavero en macOS, Secret Service en Linux): nunca a un archivo, y nunca aparece en la ventana ni en un log.
 
 **Chequeo en los pull requests.** En **GitHub → Agregar a este repo** (o `apus guard init`), apus deja `.github/workflows/apus-guard.yml` en la carpeta. En cada PR baja la misma versión de apus, verifica su SHA-256 y corre las mismas reglas sobre las líneas que agrega el PR. Comenta cada hallazgo en su línea, como comentario de revisión, y falla el check si hay algo crítico. Para que eso bloquee el merge, pedí el check `apus-guard / guard` en la protección de la rama.
 
 ## Aerodramus
 
-Cada vez que apus-guard revisa una carpeta, anota lo que encontró en un log de esta máquina, fuera de los repos: `%LOCALAPPDATA%\apus\guard-log.json` en Windows, `~/.local/state/apus/guard-log.json` en Linux y `~/Library/Application Support/apus/guard-log.json` en macOS. Como la ventana, guarda el valor tapado, nunca el secreto.
+Cada vez que apus-guard revisa una carpeta, anota lo que encontró en un log de esta máquina, fuera de los repos: `%LOCALAPPDATA%\apus\guard-log.json` en Windows, `~/.local/state/apus/guard-log.json` en Linux y `~/Library/Application Support/apus/guard-log.json` en macOS. Como Collocalia, guarda el valor tapado, nunca el secreto.
 
 **Aerodramus** es la ventana para revisar ese log: los hallazgos de todos tus repos, agrupados por repo, con su severidad y su estado (pendiente, resuelto o ignorado). Por cada uno podés abrir el archivo en la línea exacta (en VS Code, si está instalado), copiar el arreglo, marcarlo resuelto o ignorarlo. Lo ignorado deja de frenar la subida, y lo que sacás del código se da por resuelto la próxima vez que apus-guard revisa ese archivo.
 
 Se abre desde el menú Inicio (o el de aplicaciones en Linux) o con `apus aerodramus`. No frena nada ni se conecta a ningún lado: solo lee y escribe el log.
 
-## La terminal
+## apus, en la terminal
+
+*Apus* es el género del vencejo, el ave de vuelo nivelado más rápida que existe. El comando hace lo mismo con tus cambios: `git init` si hace falta, `add`, `commit` y `push`, en un paso, para volver a trabajar. Es el mismo motor que usa Collocalia para subir.
 
 Dentro de un repo que ya tiene remoto:
 
@@ -104,7 +115,7 @@ apus                        # add + commit (mensaje automático) + push
 apus "fix: arreglo bug X"   # con mensaje propio
 apus -n                     # muestra lo que haría, sin hacerlo
 apus status                 # estado de los repos de la carpeta actual
-apus ui                     # abre la ventana
+apus ui                     # abre Collocalia
 apus guard                  # busca secretos en lo que se subiría (apus-guard)
 apus aerodramus             # abre Aerodramus, para revisar lo que encontró apus-guard
 apus install                # instala apus para tu usuario (y apus uninstall lo saca)
@@ -225,17 +236,18 @@ Los campos se pueden agregar en versiones nuevas, pero no cambiar. Solo el binar
 
 ## Seguridad
 
-En Windows, la ventana nativa le habla a apus adentro del mismo proceso: no hay ningún puerto abierto. Igual exige una cabecera propia y rechaza todo pedido que venga de otro origen. En Linux y macOS (y con `--no-open` o `APUS_BROWSER=1`) la ventana es una página servida por el mismo binario en `127.0.0.1`. Cada vez que arranca genera un token. Solo atiende pedidos que traigan ese token, una cabecera propia y el `Host` exacto. Así, ninguna otra página del navegador, ni un dominio que resuelva a `127.0.0.1`, puede subir nada.
+En Windows, Collocalia le habla a apus adentro del mismo proceso: no hay ningún puerto abierto. Igual exige una cabecera propia y rechaza todo pedido que venga de otro origen. En Linux y macOS (y con `--no-open` o `APUS_BROWSER=1`) Collocalia es una página servida por el mismo binario en `127.0.0.1`. Cada vez que arranca genera un token. Solo atiende pedidos que traigan ese token, una cabecera propia y el `Host` exacto. Así, ninguna otra página del navegador, ni un dominio que resuelva a `127.0.0.1`, puede subir nada.
 
 ## Desarrollo
 
 ```
-apus/
-├── *.go                  núcleo, terminal, ventana, apus-guard, Aerodramus, GitHub e instalador
+collocalia/
+├── *.go                  núcleo, terminal, Collocalia, apus-guard, Aerodramus, GitHub e instalador
 ├── rsrc_windows_*.syso   ícono y versión de los .exe (los genera make icons)
-├── ui/index.html         la ventana
+├── ui/library.html       la biblioteca de Collocalia
+├── ui/index.html         la página de Subir
 ├── ui/aerodramus.html    Aerodramus
-├── assets/               el logo (apus.svg) y los íconos que salen de él
+├── assets/               el vencejo (apus.svg) y los íconos que salen de él
 ├── docs/                 imágenes del README
 ├── scripts/
 │   ├── install.ps1       instalador de una línea para Windows
@@ -256,12 +268,12 @@ make test                    # todo: vet, go test y las dos baterías de la term
 
 En Windows, `.\scripts\build.ps1 -Test`.
 
-- `go test` cubre la ventana (carpeta nueva, repo al día, cambio de URL, carpeta vacía, subcarpeta de otro repo, entradas inválidas), el push rechazado (traer y continuar, rebase con conflictos, continuar, cancelar, sobrescribir), apus-guard (cada regla, el relleno que no cuenta, que el secreto no se filtre), GitHub contra una API simulada (issues sin duplicar, comentarios de revisión, el workflow), el llavero de Windows, la detección del binario de ventana y la copia que usa el instalador.
+- `go test` cubre la biblioteca (estados, portadas, la carpeta de proyectos, la lista de GitHub), la página de Subir (carpeta nueva, repo al día, cambio de URL, carpeta vacía, subcarpeta de otro repo, entradas inválidas), el push rechazado (traer y continuar, rebase con conflictos, continuar, cancelar, sobrescribir), apus-guard (cada regla, el relleno que no cuenta, que el secreto no se filtre), GitHub contra una API simulada (issues sin duplicar, comentarios de revisión, el workflow), el llavero de Windows, la detección del binario de ventana y la copia que usa el instalador.
 - `scripts/test.sh` son 31 casos de la terminal, que corren contra `apus.sh` y contra el binario (`APUS_IMPL=go`).
 
 Todo corre en carpetas temporales, con un repo local haciendo de GitHub, y sin tocar tu configuración de git. CI corre lo mismo en Linux y Windows.
 
-**Íconos**: el logo es `assets/apus.svg`. `make icons` (o `go run ./tools/icongen`) lo dibuja sobre el cuadrado crema y deja `apus.ico` y `apus.png` (y los de Aerodramus, en tonos oscuros), y vuelve a generar los `.syso` con el ícono de los `.exe`. La ventana usa `apus.png`, que va adentro del binario.
+**Íconos**: los tres salen del mismo vencejo, `assets/apus.svg`. `make icons` (o `go run ./tools/icongen`) lo dibuja sobre un cuadrado de esquinas redondeadas y deja `.ico` y `.png` para cada uno: apus, el ave a color sobre crema; Aerodramus, la silueta crema sobre café; Collocalia, tres en bandada sobre el azul verdoso de la salangana (una sola en los tamaños chicos). También vuelve a generar los `.syso` con el ícono de los `.exe`, que es el de apus. La ventana usa el de Collocalia, que va adentro del binario.
 
 Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 
